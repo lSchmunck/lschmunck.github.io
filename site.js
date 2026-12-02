@@ -53,3 +53,28 @@ setInterval(() => {
   showImages();
 }, 5000);
 
+
+// To-do list
+const todos = JSON.parse(localStorage.getItem('todo-list')) || [];
+const todoList = document.querySelector('.todo-list');
+const todoInput = document.getElementById('new-todo');
+
+const renderTodos = () => {
+  todoList.innerHTML = '';
+  todos.forEach((todo) => {
+    const li = document.createElement('li');
+    li.textContent = todo.text;
+    todoList.append(li);
+  });
+};
+
+document.getElementById('add-todo').addEventListener('click', () => {
+  const text = todoInput.value.trim();
+  if (!text) return;
+  todos.push({ text, completed: false });
+  localStorage.setItem('todo-list', JSON.stringify(todos));
+  todoInput.value = '';
+  renderTodos();
+});
+
+renderTodos();
