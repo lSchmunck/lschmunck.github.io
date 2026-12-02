@@ -14,16 +14,14 @@ if (isMorning) {
 
 localStorage.setItem("It's a secret to everybody.", "Message Recieved!!!!")
 
-const urls = [
-  "https://images.pexels.com/photos/1454360/pexels-photo-1454360.jpeg?auto=compress&cs=tinysrgb&w=800",
-  "https://images.pexels.com/photos/933964/pexels-photo-933964.jpeg?auto=compress&cs=tinysrgb&w=800",
-  "https://images.pexels.com/photos/267685/pexels-photo-267685.jpeg?auto=compress&cs=tinysrgb&w=800",
-  "https://images.pexels.com/photos/1251861/pexels-photo-1251861.jpeg?auto=compress&cs=tinysrgb&w=800",
-  "https://images.pexels.com/photos/1370296/pexels-photo-1370296.jpeg?auto=compress&cs=tinysrgb&w=800"
-].map((url) => {
+const photos = [
+  { url: "profile.JPG", alt: "Photo of me" },
+  { url: "2C3FDADB-9960-4A5B-86E6-9056234C1A54.jpeg", alt: "Photo of Baby me" },
+  { url: "AMR%20PFP.jpg", alt: "Photo of me making a song" }
+];
+photos.forEach(({ url }) => {
   const image = new Image();
   image.src = url;
-  return url;
 });
 
 const images = document.querySelectorAll("#carousel img");
@@ -31,25 +29,25 @@ let currentImage = 0;
 
 const showImages = () => {
   images.forEach((image, index) => {
-    const imageIndex = (index + currentImage + urls.length) % urls.length;
-    image.src = urls[imageIndex];
-    image.alt = `Carousel photo ${imageIndex + 1}`;
+    const photo = photos[(index + currentImage + photos.length) % photos.length];
+    image.src = photo.url;
+    image.alt = photo.alt;
   });
 };
 
 document.getElementById("prev").addEventListener("click", () => {
-  currentImage = (currentImage - 1 + urls.length) % urls.length;
+  currentImage = (currentImage - 1 + photos.length) % photos.length;
   showImages();
 });
 
 document.getElementById("next").addEventListener("click", () => {
-  currentImage = (currentImage + 1) % urls.length;
+  currentImage = (currentImage + 1) % photos.length;
   showImages();
 });
 
 showImages();
 setInterval(() => {
-  currentImage = (currentImage + 1) % urls.length;
+  currentImage = (currentImage + 1) % photos.length;
   showImages();
 }, 5000);
 
